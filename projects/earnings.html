@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinBERT features, leakage-aware validation, and a public dashboard for earnings call research.">
+  <meta name="theme-color" content="#121316">
+  <title>Earnings call alpha signals | Jia Bin Chen</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/showcase.css">
+  <script type="module" src="/src/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner case-header">
+      <a class="wordmark" href="../index.html" aria-label="Jia Bin Chen, home">jb<span>.</span>chen</a>
+      <div class="header-actions">
+        <a href="../index.html#projects">All projects</a>
+        <button class="theme-control" type="button" id="theme-toggle" hidden>Light mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell case-study" id="main">
+    <header class="case-hero">
+      <div>
+        <p class="project-area">NLP &amp; financial ML</p>
+        <h1>Earnings call alpha signals</h1>
+        <p class="case-description">Can the language of an earnings call help predict whether a stock beats the S&amp;P 500 over the next five sessions? I built a pipeline to extract signals and evaluate them on later calls.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://earnings-call-dashboard.vercel.app/">Open the dashboard</a>
+          <a class="button button-secondary" href="https://github.com/jiabinc0602-collab/earnings-call-dashboard">View GitHub repository</a>
+        </div>
+      </div>
+      <div class="case-preview project-preview preview-earnings" aria-hidden="true">
+        <div class="auc-row"><span>Baseline</span><i style="--value:54.3%"></i><b>0.543</b></div>
+        <div class="auc-row"><span>XGBoost</span><i style="--value:62.2%"></i><b>0.622</b></div>
+        <span>ROC-AUC in the 2023–2025 experiment</span>
+      </div>
+    </header>
+    <dl class="case-stats" aria-label="Reported earnings experiment results">
+      <div><dt>Transcripts processed</dt><dd>33K+</dd></div>
+      <div><dt>Language and context features</dt><dd>40+</dd></div>
+      <div><dt>Validated events in the November résumé experiment</dt><dd>886</dd></div>
+    </dl>
+    <div class="case-body">
+      <section class="case-section">
+        <h2>Features and validation</h2>
+        <ol class="case-steps">
+          <li><strong>Extract language signals</strong><p>I combined FinBERT sentiment, financial dictionaries, and historical z-scores to build more than 40 features per call.</p></li>
+          <li><strong>Evaluate forward in time</strong><p>Walk-forward splits use earlier calls to evaluate later ones. Scaling is fit inside each training fold to prevent later observations from leaking into earlier predictions.</p></li>
+          <li><strong>Make the results inspectable</strong><p>The public dashboard exposes call-level predictions, supporting feature evidence, and reliability metrics. The project also includes a research assistant grounded in the project’s validation files and documentation.</p></li>
+        </ol>
+      </section>
+      <aside class="case-aside">
+        <h2>Implementation</h2>
+        <ul class="case-stack"><li>Python</li><li>FinBERT</li><li>XGBoost</li><li>scikit-learn</li><li>SHAP</li><li>Vercel</li></ul>
+        <ul class="case-source-list">
+          <li><a href="https://github.com/jiabinc0602-collab/earnings-call-dashboard#performance-snapshot">Repository performance notes</a></li>
+          <li><a href="https://github.com/jiabinc0602-collab/earnings-call-dashboard#research-assistant">Research assistant sources</a></li>
+        </ul>
+      </aside>
+      <section class="case-section">
+        <h2>How to read the results</h2>
+        <p>The experiment presented in my November résumé reached a pooled walk-forward ROC-AUC of 0.622 versus 0.543 for the baseline across 886 events, with a held-out period from 2023 to 2025.</p>
+        <p>The public dashboard documents a different run. Its repository reports 0.631 walk-forward ROC-AUC across 276 calls from 2019 to 2022 and 0.627 on a later holdout of 185 calls. These results measure how well the scores rank outcomes, with a modest signal that varies by period.</p>
+      </section>
+    </div>
+    <nav class="case-pagination" aria-label="Project navigation">
+      <a href="./chess.html">← Neural chess evaluator</a>
+      <a href="./pantryhub.html">Lemontree Pantryhub →</a>
+    </nav>
+  </main>
+</body>
+</html>

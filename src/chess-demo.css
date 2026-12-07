@@ -1,0 +1,57 @@
+.board { grid-template: repeat(8, minmax(0, 1fr)) / minmax(0, 1fr); user-select: none; }
+.board-row { min-height: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.square { position: relative; padding: 0; border: 0; border-radius: 0; min-width: 0; min-height: 0; cursor: default; }
+.square.can-move { cursor: grab; touch-action: none; }
+.square:focus-visible { z-index: 1; outline: 2px solid #263ccc; outline-offset: -2px; }
+.square[aria-selected='true'] { background: #f9ca86; }
+.square.last-move:not([aria-selected='true']) { box-shadow: inset 0 0 0 2px #317078; }
+.square.move-target { cursor: pointer; }
+.square.move-target::after { content: ''; position: absolute; width: 25%; aspect-ratio: 1; border-radius: 50%; background: #233e49; opacity: .75; }
+.square.capture-target::after { width: 92%; background: transparent; border: 2px solid #233e49; }
+.square.drag-origin span { visibility: hidden; }
+.square span { pointer-events: none; }
+.square.piece-in-motion { z-index: 2; }
+.chess-drag-ghost {
+  position: fixed; z-index: 4; pointer-events: none; transform: translate(-50%, -50%);
+  font: clamp(1.55rem, 4vw, 2.5rem) / 1 'DejaVu Sans', 'Segoe UI Symbol', sans-serif;
+}
+.game-meta { padding: .55rem 1.2rem .8rem; }
+.chess-help, .position-note { color: var(--muted); font-size: .8rem; }
+.game-meta .position-note { padding: .15rem 0 0; color: var(--text); font-weight: 620; }
+.game-buttons, .promotion-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.game-buttons .button { padding-inline: .65rem; }
+.chess-lab button.button-secondary { background: transparent; }
+.chess-lab button.button-secondary:hover:not(:disabled) { background: var(--background); }
+#chess-sound > span { color: var(--muted); font-size: .72rem; }
+#chess-sound[aria-pressed='true'] { border-color: var(--link); }
+.game-buttons button:disabled { opacity: .6; cursor: default; }
+.button-run[aria-disabled='true'] { cursor: wait; }
+.score-history { border-top: 1px solid var(--line); padding: .55rem 1.2rem .65rem; font-size: .84rem; }
+.score-history > summary { width: fit-content; min-height: 1.5rem; color: var(--link); font-weight: 650; cursor: pointer; }
+.score-history > p { margin-top: .35rem; color: var(--muted); }
+.history-chart { display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); align-items: stretch; margin-top: .6rem; }
+.history-axis { display: flex; flex-direction: column; justify-content: space-between; color: var(--muted); font-size: .7rem; line-height: 1; padding-block: .1rem; }
+.history-chart canvas { width: 100%; height: 4.25rem; }
+.history-table { max-height: 9rem; overflow: auto; margin-top: .5rem; }
+.history-table table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.history-table :is(th, td) { padding: .2rem .45rem; border-bottom: 1px solid var(--line); }
+.history-table thead { position: sticky; top: 0; background: var(--surface); color: var(--muted); }
+.history-table tbody th { font-weight: 400; color: var(--muted); width: 2.5rem; }
+.history-table :is(th, td):last-child { text-align: right; }
+:is(.promotion-dialog, .fen-dialog) { max-width: calc(100% - 2rem); color: var(--text); background: var(--surface); border: 1px solid var(--control-line); border-radius: .55rem; padding: 1rem; }
+:is(.promotion-dialog, .fen-dialog)::backdrop { background: #1014219e; }
+:is(.promotion-dialog, .fen-dialog) h3 { margin: 0 0 .65rem; }
+:is(.promotion-dialog, .fen-dialog) form { margin-top: .65rem; }
+.fen-copy-status { color: var(--muted); font-size: .82rem; }
+.fen-copy-status:not(:empty) { padding: 0 1.2rem .65rem; }
+.fen-dialog { width: min(28rem, calc(100% - 2rem)); }
+.fen-dialog p { color: var(--muted); font-size: .9rem; }
+.fen-dialog textarea { width: 100%; margin-top: .7rem; padding: .5rem; color: var(--text); background: var(--background); border: 1px solid var(--control-line); border-radius: .3rem; font: .85rem/1.5 ui-monospace, monospace; }
+
+@media (width > 49rem) {
+  .hero .intro { align-self: start; padding-block-start: 2.5rem; }
+}
+
+@media (max-width: 62rem) {
+  .game-meta, .score-history, .fen-copy-status:not(:empty) { padding-inline: .85rem; }
+}

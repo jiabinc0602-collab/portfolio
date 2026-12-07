@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A compact PyTorch ResNet trained on Stockfish evaluations and exported to ONNX for CPU inference.">
+  <meta name="theme-color" content="#121316">
+  <title>Neural chess evaluator | Jia Bin Chen</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/showcase.css">
+  <script type="module" src="/src/theme.js"></script>
+  <script type="module" src="/src/chess-benchmark-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner case-header">
+      <a class="wordmark" href="../index.html" aria-label="Jia Bin Chen, home">jb<span>.</span>chen</a>
+      <div class="header-actions">
+        <a href="../index.html#projects">All projects</a>
+        <button class="theme-control" type="button" id="theme-toggle" hidden>Light mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell case-study" id="main">
+    <header class="case-hero">
+      <div>
+        <p class="project-area">Deep learning &amp; inference</p>
+        <h1>Neural chess evaluator</h1>
+        <p class="case-description">I trained a compact network to estimate positional advantage from a chessboard. It learns from Stockfish evaluations and runs on a CPU, including directly in your browser.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="../index.html#chess-demo">Try the browser demo</a>
+          <a class="button button-secondary" href="https://github.com/jiabinc0602-collab/LiveChessEvaluatorV2">View GitHub repository</a>
+        </div>
+      </div>
+      <div class="case-preview project-preview preview-chess" aria-hidden="true">
+        <div class="mini-board"><span>♞</span><span>♛</span><span>♜</span></div>
+        <div><strong>≈390K</strong><span>Model parameters</span></div>
+      </div>
+    </header>
+    <dl class="case-stats" aria-label="Reported chess results">
+      <div><dt>Directional accuracy</dt><dd>85.7%</dd></div>
+      <div><dt>Stockfish-labeled positions</dt><dd>10M+</dd></div>
+      <div><dt>R² against engine evaluations</dt><dd>0.79</dd></div>
+    </dl>
+    <div class="case-body">
+      <section class="case-section">
+        <h2>From a board to a score</h2>
+        <p>I wanted a model small enough for quick inference that could learn spatial patterns such as pawn structure and piece clusters. I represented each position as a 20-channel, 8×8 tensor. The channels encode piece placement, side to move, castling rights, en passant, and move counters.</p>
+        <ol class="case-steps">
+          <li><strong>Label positions</strong><p>A multiprocessing pipeline queries Stockfish and converts engine evaluations from White’s perspective into normalized training targets.</p></li>
+          <li><strong>Train the ResNet</strong><p>Five residual blocks process local board structure before the prediction head produces a scalar between zero and one.</p></li>
+          <li><strong>Export to ONNX</strong><p>I exported the PyTorch model and replicated the training encoder in JavaScript so the browser can evaluate positions from legal play on-device.</p></li>
+        </ol>
+      </section>
+      <aside class="case-aside">
+        <h2>Implementation</h2>
+        <ul class="case-stack"><li>Python</li><li>PyTorch</li><li>Stockfish</li><li>ONNX Runtime</li><li>WebAssembly</li></ul>
+        <ul class="case-source-list">
+          <li><a href="https://github.com/jiabinc0602-collab/LiveChessEvaluatorV2/tree/main/models">Model code</a></li>
+          <li><a href="https://github.com/jiabinc0602-collab/LiveChessEvaluatorV2/tree/main/data">Labeling pipeline</a></li>
+        </ul>
+      </aside>
+      <section class="case-section">
+        <h2>What the evaluation shows</h2>
+        <p>The validation mean squared error was 0.0026 on the normalized targets. Directional accuracy measures agreement on which side is ahead, while R² measures how closely the scores track engine evaluations overall. The demo shows that normalized prediction after each legal move. You can play both sides from the opening or try one of the example positions.</p>
+        <p>Next, I’d like to inspect errors by position type to see where a compact model loses accuracy, especially in positions that require tactical lookahead.</p>
+      </section>
+    </div>
+    <section class="case-section case-benchmark" aria-labelledby="benchmark-title">
+      <div class="benchmark-intro">
+        <h2 id="benchmark-title">Browser benchmark</h2>
+        <p>Run the same single-threaded ONNX model used by the chess demo and measure how it performs on this device.</p>
+        <button class="button button-primary" id="run-benchmark" type="button" hidden>Run benchmark</button>
+        <noscript><p>Enable JavaScript to run the benchmark on your device.</p></noscript>
+      </div>
+      <div class="benchmark-panel">
+        <h3>This device</h3>
+        <p id="benchmark-status" role="status" aria-atomic="true">Run the benchmark to see your timings.</p>
+        <dl class="benchmark-results" id="benchmark-results" hidden>
+          <div><dt>Model setup</dt><dd data-timing="setupMs"></dd></div>
+          <div><dt>Median per move</dt><dd data-timing="medianMs"></dd></div>
+          <div><dt>90th percentile per move</dt><dd data-timing="p90Ms"></dd></div>
+        </dl>
+        <details class="benchmark-method">
+          <summary>What the timings include</summary>
+          <p>Setup includes loading the model, initializing WebAssembly, and creating the ONNX session. Per-move time includes encoding the position and running inference in the worker.</p>
+          <p id="benchmark-steps"></p>
+        </details>
+      </div>
+    </section>
+    <nav class="case-pagination" aria-label="Project navigation">
+      <a href="./pantryhub.html">← Lemontree Pantryhub</a>
+      <a href="./earnings.html">Earnings call alpha signals →</a>
+    </nav>
+  </main>
+</body>
+</html>

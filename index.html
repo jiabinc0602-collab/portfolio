@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jia Bin Chen is a third-year Stony Brook undergraduate working on deep learning, computer vision, and efficient model inference.">
+  <meta name="theme-color" content="#121316">
+  <title>Jia Bin Chen | Deep Learning Portfolio</title>
+  <link rel="icon" type="image/png" href="%BASE_URL%favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/showcase.css">
+  <link rel="stylesheet" href="/src/chess-demo.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="home">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#home" aria-label="Jia Bin Chen, home">jb<span>.</span>chen</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-control" type="button" id="theme-toggle" hidden>Light mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="intro-meta"><span class="university">Stony Brook University</span><span class="location">Queens, NY</span></p>
+        <h1 id="name">Jia Bin <br class="name-break">Chen<span>.</span></h1>
+        <p class="focus">Deep learning and efficient inference</p>
+        <p class="bio">I’m a third-year student in computer science and applied mathematics &amp; statistics. I train and evaluate neural networks and explore what makes them faster and easier to understand.</p>
+        <p class="current-role">Current Machine Learning Intern at <a href="#iambic">IAMBIC</a></p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">View projects</a>
+          <a class="button button-secondary" href="%BASE_URL%jia-bin-chen-resume.pdf">Résumé <span class="file-type">PDF</span></a>
+        </div>
+        <ul class="profile-links" aria-label="Profiles and email">
+          <li><a href="https://github.com/jiabinc0602-collab">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jb-chen/">LinkedIn</a></li>
+          <li><a href="mailto:jiabinc0602@gmail.com">Email</a></li>
+        </ul>
+      </div>
+
+      <section class="chess-lab" id="chess-demo" aria-labelledby="lab-title">
+        <div class="lab-header">
+          <h2 id="lab-title">Neural chess evaluator</h2>
+          <span class="runtime-label">Play both sides</span>
+        </div>
+        <div class="lab-body">
+          <div class="board-wrap">
+            <div class="rank-labels" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+            <div class="board" id="board" role="grid" aria-label="Playable chessboard" aria-describedby="chess-help" aria-rowcount="8" aria-colcount="8"></div>
+            <div class="file-labels" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+          </div>
+          <div class="readout">
+            <p class="score-label">Model score</p>
+            <p class="score" id="score" aria-hidden="true">—</p>
+            <div class="score-scale" aria-hidden="true"><span id="score-marker" hidden></span></div>
+            <div class="scale-labels" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+            <p class="score-key">0.5 is even.<br>Higher favors White.</p>
+          </div>
+        </div>
+        <div class="presets" id="position-presets" role="group" aria-label="Example chess positions" hidden></div>
+        <div class="game-meta">
+          <p class="chess-help" id="chess-help">Click, tap, or drag a piece. With a keyboard, use the arrow keys and Enter.</p>
+          <p class="position-note" id="position-note" role="status" aria-atomic="true">White to move.</p>
+        </div>
+        <div class="lab-footer" id="chess-controls" hidden>
+          <div class="game-buttons">
+            <button class="button button-run" type="button" id="evaluate">Run evaluation</button>
+            <button class="button button-secondary" type="button" id="chess-undo">Undo</button>
+            <button class="button button-secondary" type="button" id="chess-reset">Reset</button>
+            <button class="button button-secondary" type="button" id="chess-sound" aria-pressed="false" hidden>Sound <span aria-hidden="true">Off</span></button>
+            <button class="button button-secondary" type="button" id="chess-copy-fen">Copy FEN</button>
+          </div>
+          <a href="./projects/chess.html">How I built it</a>
+        </div>
+        <p class="fen-copy-status" id="fen-copy-status" role="status" aria-atomic="true"></p>
+        <details class="score-history" id="score-history" hidden>
+          <summary>Score history</summary>
+          <p id="history-empty">Play a move or run an evaluation to start tracking scores.</p>
+          <div class="history-chart" id="history-chart" aria-hidden="true" hidden>
+            <div class="history-axis"><span>1</span><span>0.5</span><span>0</span></div>
+            <canvas id="history-plot"></canvas>
+          </div>
+          <div class="history-table" id="history-table-wrap" role="region" aria-label="Scores by move" tabindex="0" hidden>
+            <table id="history-table" aria-label="ONNX score by move">
+              <thead><tr><th scope="col">Ply</th><th scope="col">Move</th><th scope="col">Score</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="chess-drag-ghost" id="chess-drag-ghost" aria-hidden="true" hidden></div>
+        <dialog class="promotion-dialog" id="promotion-dialog" aria-labelledby="promotion-title">
+          <h3 id="promotion-title">Promote your pawn</h3>
+          <div class="promotion-options">
+            <button class="button button-secondary" type="button" data-promote="q">Queen</button>
+            <button class="button button-secondary" type="button" data-promote="r">Rook</button>
+            <button class="button button-secondary" type="button" data-promote="b">Bishop</button>
+            <button class="button button-secondary" type="button" data-promote="n">Knight</button>
+          </div>
+          <form method="dialog"><button class="button button-secondary">Cancel</button></form>
+        </dialog>
+        <dialog class="fen-dialog" id="fen-dialog" aria-labelledby="fen-title">
+          <h3 id="fen-title">Board position</h3>
+          <p>Select and copy this FEN to open the position in another chess tool.</p>
+          <textarea id="position-fen" aria-label="Position FEN" rows="2" readonly></textarea>
+          <form method="dialog"><button class="button button-secondary">Close</button></form>
+        </dialog>
+        <p class="evaluation-status" id="evaluation-status" role="status" aria-atomic="true"></p>
+        <noscript><p class="evaluation-status">Enable JavaScript to run the model in your browser.</p></noscript>
+      </section>
+    </section>
+
+    <section class="page-section" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Selected projects</h2>
+      <div class="project-grid">
+        <article class="project-card" id="chess">
+          <a href="./projects/chess.html" aria-labelledby="chess-title" aria-describedby="chess-summary">
+            <div class="project-preview preview-chess" aria-hidden="true">
+              <div class="mini-board"><span>♞</span><span>♛</span><span>♜</span></div>
+              <div><strong>85.7%</strong><span>Directional accuracy</span></div>
+            </div>
+            <div class="project-card-body">
+              <p class="project-area">Deep learning</p>
+              <h3 id="chess-title">Neural chess evaluator</h3>
+              <p id="chess-summary">A compact ResNet trained on Stockfish evaluations and exported to ONNX for CPU inference.</p>
+              <span class="project-action" aria-hidden="true">View project <span>→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="project-card" id="earnings">
+          <a href="./projects/earnings.html" aria-labelledby="earnings-title" aria-describedby="earnings-summary">
+            <div class="project-preview preview-earnings" aria-hidden="true">
+              <div class="auc-row"><span>Baseline</span><i style="--value:54.3%"></i><b>0.543</b></div>
+              <div class="auc-row"><span>XGBoost</span><i style="--value:62.2%"></i><b>0.622</b></div>
+              <span>Walk-forward ROC-AUC</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-area">NLP &amp; financial ML</p>
+              <h3 id="earnings-title">Earnings call alpha signals</h3>
+              <p id="earnings-summary">FinBERT features and time-ordered validation to predict whether a stock beats the S&amp;P 500 over five sessions.</p>
+              <span class="project-action" aria-hidden="true">View project <span>→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="project-card" id="pantryhub">
+          <a href="./projects/pantryhub.html" aria-labelledby="pantryhub-title" aria-describedby="pantryhub-summary">
+            <div class="project-preview preview-pantry" aria-hidden="true">
+              <div class="pipeline-sources"><span>Census</span><span>CDC</span><span>EPA</span></div>
+              <span class="pipeline-arrow">→</span>
+              <div><strong>33K+</strong><span>US ZIP codes</span></div>
+            </div>
+            <div class="project-card-body">
+              <p class="project-area">Geospatial ML</p>
+              <h3 id="pantryhub-title">Lemontree Pantryhub</h3>
+              <p id="pantryhub-summary">A demographic pipeline and explainable model to help prioritize new food pantry locations.</p>
+              <span class="project-action" aria-hidden="true">View project <span>→</span></span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills &amp; tools</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Train &amp; deploy models</h3>
+          <p>ResNets, segmentation, computer vision, and CPU inference.</p>
+          <ul class="skill-list">
+            <li><img src="%BASE_URL%icons/pytorch.svg" alt="" width="25" height="25">PyTorch</li>
+            <li><img src="%BASE_URL%icons/tensorflow.svg" alt="" width="25" height="25">TensorFlow</li>
+            <li><img src="%BASE_URL%icons/opencv.svg" alt="" width="25" height="25">OpenCV</li>
+            <li><img class="monochrome-icon" src="%BASE_URL%icons/onnx.svg" alt="" width="25" height="25">ONNX</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Work with data</h3>
+          <p>Feature engineering, model validation, and explainability.</p>
+          <ul class="skill-list">
+            <li><img src="%BASE_URL%icons/python.svg" alt="" width="25" height="25">Python</li>
+            <li><img src="%BASE_URL%icons/numpy.svg" alt="" width="25" height="25">NumPy</li>
+            <li><img src="%BASE_URL%icons/pandas.svg" alt="" width="25" height="25">pandas</li>
+            <li><img src="%BASE_URL%icons/scikitlearn.svg" alt="" width="25" height="25">scikit-learn</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Build usable systems</h3>
+          <p>Data pipelines, SQL, reproducible tooling, and dashboards.</p>
+          <ul class="skill-list">
+            <li><img src="%BASE_URL%icons/git.svg" alt="" width="25" height="25">Git</li>
+            <li><img src="%BASE_URL%icons/docker.svg" alt="" width="25" height="25">Docker</li>
+            <li><img src="%BASE_URL%icons/postgresql.svg" alt="" width="25" height="25">PostgreSQL</li>
+            <li><img src="%BASE_URL%icons/react.svg" alt="" width="25" height="25">React</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="github" aria-labelledby="github-title">
+      <div class="section-heading">
+        <h2 class="section-title" id="github-title">GitHub contributions</h2>
+        <a class="icon-link" href="https://github.com/jiabinc0602-collab#contribution-graph"><img class="monochrome-icon" src="%BASE_URL%icons/github.svg" alt="" width="18" height="18">@jiabinc0602-collab</a>
+      </div>
+      <div class="calendar" id="calendar" hidden>
+        <div class="calendar-heading"><p id="calendar-total"></p><p id="calendar-date"></p></div>
+        <div class="calendar-scroll" id="calendar-scroll">
+          <div class="calendar-chart">
+            <div class="calendar-months" id="calendar-months" aria-hidden="true"></div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+            <div class="calendar-days" id="calendar-days" role="group" aria-label="Daily GitHub contributions. Use arrow keys to change day."></div>
+          </div>
+        </div>
+        <div class="calendar-footer">
+          <p id="calendar-readout"></p>
+          <div class="calendar-legend" aria-label="Contribution intensity, less to more"><span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="experience" aria-labelledby="experience-title">
+      <h2 class="section-title" id="experience-title">Experience</h2>
+      <ol class="timeline" role="list">
+        <li id="iambic">
+          <p class="date">Aug 2026 – Present</p>
+          <div>
+            <h3>IAMBIC</h3>
+            <p class="role">Machine Learning Intern</p>
+            <p class="experience-focus">Segmentation and 3D scan processing</p>
+            <details class="experience-details">
+              <summary>What I worked on</summary>
+              <ul>
+                <li>Standardized a TensorFlow MobileNetV2 segmentation baseline that reached 0.8728 validation IoU and documented the setup.</li>
+                <li>Built an OpenCV homography pipeline to correct perspective in captures and cleaned 3D scans for downstream modeling.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li>
+          <p class="date">Dec 2024 – Jan 2026</p>
+          <div>
+            <h3>DataAnnotation.tech</h3>
+            <p class="role">AI Data Trainer</p>
+            <p class="experience-focus">LLM evaluation and reasoning</p>
+            <details class="experience-details">
+              <summary>What I worked on</summary>
+              <p>I evaluated and ranked 400+ responses across multi-turn conversations. I also wrote prompts to probe reasoning failures and factual errors.</p>
+            </details>
+          </div>
+        </li>
+        <li>
+          <p class="date">Jul – Aug 2023</p>
+          <div>
+            <h3>Citi</h3>
+            <p class="role">AI Pre-Intern</p>
+            <p class="experience-focus">NLP and sentiment analysis</p>
+            <details class="experience-details">
+              <summary>What I worked on</summary>
+              <p>I built a Python NLP pipeline with NLTK, VADER, and GloVe to analyze 70,000+ customer service tweets and visualized trends for internal reporting.</p>
+            </details>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="page-section" id="education" aria-labelledby="education-title">
+      <h2 class="section-title" id="education-title">Education</h2>
+      <div class="education-grid">
+        <div>
+          <h3>Stony Brook University</h3>
+          <p>B.S. double major in Computer Science and Applied Mathematics &amp; Statistics</p>
+          <p class="date">Expected May 2028</p>
+        </div>
+        <div class="coursework">
+          <div class="coursework-heading">
+            <h3 class="coursework-title">Selected STEM coursework</h3>
+            <fieldset class="year-switch" id="academic-year" hidden>
+              <legend class="visually-hidden">Academic year</legend>
+            </fieldset>
+          </div>
+          <div id="coursework-results"><p>Enable JavaScript to browse courses by year.</p></div>
+          <p class="visually-hidden" id="coursework-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section now" id="now" aria-labelledby="now-title">
+      <h2 class="section-title" id="now-title">What I’m up to</h2>
+      <div>
+        <p>I’m working through ARENA’s interpretability material and exploring transformer components such as rotary position embeddings and grouped-query attention.</p>
+        <p class="date">December 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="shell contact-inner">
+      <div>
+        <h2 class="section-title">Get in touch</h2>
+        <p class="contact-intro">Email me about ML internships, undergraduate research, or any of the projects here.</p>
+        <p class="contact-location">Queens, NY</p>
+      </div>
+      <ul class="contact-links" aria-label="Contact and résumé">
+        <li><a href="mailto:jiabinc0602@gmail.com">
+          <svg class="contact-icon" aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span><strong>Email</strong><small>jiabinc0602@gmail.com</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a href="https://github.com/jiabinc0602-collab">
+          <img class="contact-icon monochrome-icon" src="%BASE_URL%icons/github.svg" alt="" width="25" height="25">
+          <span><strong>GitHub</strong><small>@jiabinc0602-collab</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/jb-chen/">
+          <img class="contact-icon" src="%BASE_URL%icons/linkedin.svg" alt="" width="25" height="25">
+          <span><strong>LinkedIn</strong><small>Jia Bin Chen</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a href="%BASE_URL%jia-bin-chen-resume.pdf">
+          <svg class="contact-icon" aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+          <span><strong>Résumé</strong><small>PDF</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

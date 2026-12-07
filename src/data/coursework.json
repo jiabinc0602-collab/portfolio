@@ -1,0 +1,216 @@
+{
+  "2024–25": [
+    {
+      "term": "Fall 2024",
+      "courses": [
+        {
+          "code": "MAT 203",
+          "title": "Calculus III with Applications",
+          "summary": "Worked with multivariable derivatives, multiple integrals, optimization, and vector field theorems.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=210"
+        },
+        {
+          "code": "MEC 101",
+          "title": "Freshman Design Innovation",
+          "summary": "Used engineering design and documentation to build and program an autonomous mechatronics device.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=213",
+          "tools": [
+            "Microcontrollers"
+          ]
+        },
+        {
+          "code": "PHY 126",
+          "title": "Classical Physics B",
+          "summary": "Studied rigid-body mechanics, fluids, waves, thermodynamics, and optics.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=236"
+        },
+        {
+          "code": "PHY 133",
+          "title": "Classical Physics Laboratory I",
+          "summary": "Used lab experiments to measure and analyze phenomena from introductory mechanics.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=237",
+          "tools": [
+            "Lab instrumentation"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Spring 2025",
+      "courses": [
+        {
+          "code": "AMS 210",
+          "title": "Applied Linear Algebra",
+          "summary": "Solved linear systems and studied vector spaces, linear transformations, eigendecompositions, and matrices.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=20"
+        },
+        {
+          "code": "CSE 214",
+          "title": "Data Structures",
+          "summary": "Implemented and compared linked lists, trees, heaps, and graphs, along with searching and sorting algorithms.",
+          "source": "https://www3.cs.stonybrook.edu/~cse214/schedule.htm",
+          "tools": [
+            "Java"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Summer 2025",
+      "courses": [
+        {
+          "code": "CSE 215",
+          "title": "Foundations of Computer Science",
+          "summary": "Practiced discrete math and proof methods, including sets, relations, recursion, and induction.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=92"
+        },
+        {
+          "code": "PHY 132",
+          "title": "Classical Physics II",
+          "summary": "Applied calculus to electricity, magnetism, circuits, and optics.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=237"
+        }
+      ]
+    }
+  ],
+  "2025–26": [
+    {
+      "term": "Fall 2025",
+      "courses": [
+        {
+          "code": "AMS 310",
+          "title": "Survey of Probability and Statistics",
+          "summary": "Used probability distributions, confidence intervals, and hypothesis tests to interpret data.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=20"
+        },
+        {
+          "code": "CSE 305",
+          "title": "Principles of Database Systems",
+          "summary": "Designed relational schemas and learned how databases maintain data integrity and support queries.",
+          "source": "https://www3.cs.stonybrook.edu/~alee/cse305/syllabus.html",
+          "tools": [
+            "SQL"
+          ]
+        },
+        {
+          "code": "CSE 307",
+          "title": "Principles of Programming Languages",
+          "summary": "Compared programming paradigms and studied scope, types, parsing, and language implementation.",
+          "source": "https://www3.cs.stonybrook.edu/~ckane/fall2025/cse307/CSE307_Syllabus_Fall2025.pdf",
+          "tools": [
+            "Python",
+            "Standard ML"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Spring 2026",
+      "courses": [
+        {
+          "code": "AMS 301",
+          "title": "Finite Mathematical Structures",
+          "summary": "Solved counting and graph problems using recurrences, generating functions, and network flows.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=20"
+        },
+        {
+          "code": "CSE 213",
+          "title": "Foundations of Computer Science II",
+          "summary": "Studied combinatorics, graph algorithms, regular languages, and finite automata.",
+          "source": "https://www3.cs.stonybrook.edu/~omkant/cse213_s26ug.html"
+        },
+        {
+          "code": "CSE 220",
+          "title": "Systems Fundamentals I",
+          "summary": "Worked with data representation, pointers, memory, and the correspondence between high-level code and machine instructions.",
+          "source": "https://www.cs.stonybrook.edu/academics/undergraduate/courses/cs-course-descriptions.html",
+          "tools": [
+            "C",
+            "Assembly"
+          ]
+        },
+        {
+          "code": "VIP 295",
+          "title": "Introductory Multidisciplinary Project",
+          "summary": "Joined a faculty-guided team and contributed to a project spanning disciplines over multiple terms.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=279"
+        }
+      ]
+    }
+  ],
+  "2026–27": [
+    {
+      "term": "Fall 2026",
+      "status": "In progress as of October 2026",
+      "courses": [
+        {
+          "code": "AMS 361",
+          "title": "Applied Calculus IV: Differential Equations",
+          "summary": "Covers linear differential equations and systems, with Laplace transforms, series methods, and introductions to PDEs.",
+          "source": "https://www.stonybrook.edu/ams/academics/undergraduate/ug-courses/ams-361.html"
+        },
+        {
+          "code": "CSE 320",
+          "title": "Systems Fundamentals II",
+          "summary": "Covers operating-system interfaces, memory management, concurrency, and performance analysis from the application side.",
+          "source": "https://www.cs.stonybrook.edu/academics/undergraduate/courses/cs-course-descriptions.html",
+          "tools": [
+            "C",
+            "Operating system APIs"
+          ]
+        },
+        {
+          "code": "CSE 351",
+          "title": "Introduction to Data Science",
+          "summary": "Covers preparing datasets, fitting and evaluating predictive models, and communicating results through visualization.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=95",
+          "tools": [
+            "Python"
+          ]
+        },
+        {
+          "code": "VIP 495",
+          "title": "Advanced Multidisciplinary Project",
+          "summary": "Continues faculty-guided collaboration at the advanced level on a long-running research or engineering project.",
+          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=280"
+        },
+        {
+          "code": "VIP 496",
+          "title": "Advanced Multidisciplinary Project Practicum",
+          "summary": "Adds hands-on project work alongside VIP 495 within the same multidisciplinary team.",
+          "source": "https://www.stonybrook.edu/commcms/vertically-integrated-projects/current_vip_students/how_credits_count.php"
+        }
+      ]
+    },
+    {
+      "term": "Spring 2027",
+      "status": "Planned",
+      "courses": [
+        {
+          "code": "CSE 327",
+          "title": "Fundamentals of Computer Vision",
+          "summary": "Covers image formation, feature extraction, segmentation, and object recognition.",
+          "source": "https://www.cs.stonybrook.edu/academics/undergraduate/courses/cs-course-descriptions.html"
+        },
+        {
+          "code": "CSE 354",
+          "title": "Natural Language Processing",
+          "summary": "Introduces language models and methods for classifying text and extracting information.",
+          "source": "https://www.cs.stonybrook.edu/academics/undergraduate/courses/cs-course-descriptions.html"
+        },
+        {
+          "code": "CSE 316",
+          "title": "Fundamentals of Software Development",
+          "summary": "Covers web programming, software design, testing, and version control through a software project.",
+          "source": "https://www.cs.stonybrook.edu/academics/undergraduate/courses/cs-course-descriptions.html"
+        },
+        {
+          "code": "CSE 373",
+          "title": "Analysis of Algorithms",
+          "summary": "Compares algorithm time and space costs, with examples from graph algorithms and an introduction to NP-completeness.",
+          "source": "https://www.cs.stonybrook.edu/academics/undergraduate/courses/cs-course-descriptions.html"
+        }
+      ]
+    }
+  ]
+}
