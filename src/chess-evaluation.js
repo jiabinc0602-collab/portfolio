@@ -2,7 +2,7 @@ const runButton = document.querySelector('#evaluate');
 const scoreDisplay = document.querySelector('#score');
 const marker = document.querySelector('#score-marker');
 const status = document.querySelector('#evaluation-status');
-const modelUrl = new URL(`${import.meta.env.BASE_URL}models/chess-evaluator.onnx`, document.baseURI).href;
+const modelUrl = new URL('./models/chess-evaluator.onnx', document.baseURI).href;
 
 let worker;
 let request = 0;

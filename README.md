@@ -15,7 +15,8 @@ npm run dev
 
 ## Edit the site
 
-- Update the bio, project cards, skills, experience, and dated Now section in `index.html`. The full case studies are in `projects/`.
+- Update the homepage intro, repository links, tools, and experience in `index.html`. The chessboard and browser benchmark also live on the homepage. Edit the bio, current interests, and hobbies in `about.html`.
+- Playground drafts live in `src/data/experiments.json`. The renderer in `src/playground.js` is disconnected from the site build.
 - Update coursework by year and term in `src/data/coursework.json`. Each course has a `code`, `title`, short `summary`, and Stony Brook `source` URL, with an optional `tools` list. Keep grades and identifiers in the private transcript.
 - Run `npm run update:github` to refresh the bundled activity snapshot from the public GitHub profile, then rebuild. The calendar shows the snapshot date and links to the current profile graph.
 - Replace `public/jia-bin-chen-resume.pdf` with a public copy when the résumé changes. Both résumé links use this file.

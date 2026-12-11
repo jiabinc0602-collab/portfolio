@@ -4,7 +4,7 @@ const run = document.querySelector('#run-benchmark');
 const results = document.querySelector('#benchmark-results');
 const status = document.querySelector('#benchmark-status');
 const steps = document.querySelector('#benchmark-steps');
-const modelUrl = new URL('../models/chess-evaluator.onnx', document.baseURI).href;
+const modelUrl = new URL('./models/chess-evaluator.onnx', document.baseURI).href;
 
 steps.textContent = `Each run uses a fresh worker, ${warmupCount} warmup evaluations, and ${sampleCount} timed evaluations across the demo positions. Browser caching can affect setup time.`;
 

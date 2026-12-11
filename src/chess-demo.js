@@ -189,6 +189,7 @@ board.addEventListener('pointermove', (event) => {
     const piece = game.get(pointer.square);
     ghost.textContent = pieces[piece.type][0];
     ghost.className = `chess-drag-ghost ${piece.color === 'w' ? 'white-piece' : 'black-piece'}`;
+    ghost.style.fontSize = getComputedStyle(squares.get(pointer.square)).fontSize;
     ghost.hidden = false;
     renderBoard();
   }

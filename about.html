@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Jia Bin Chen, a Stony Brook student interested in neural networks, interpretability, and efficient inference.">
+  <meta name="theme-color" content="#121316">
+  <title>About | Jia Bin Chen</title>
+  <link rel="icon" type="image/png" href="%BASE_URL%favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/showcase.css">
+  <link rel="stylesheet" href="/src/personal.css">
+  <script type="module" src="/src/theme.js"></script>
+</head>
+<body class="about-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./index.html" aria-label="Jia Bin Chen, home">jb<span>.</span>chen</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html#projects">Projects</a>
+        <a href="./index.html#experience">Experience</a>
+        <a href="./about.html" aria-current="page">About</a>
+        <a href="./index.html#contact">Contact</a>
+      </nav>
+      <button class="theme-control header-actions" type="button" id="theme-toggle" hidden>Light mode</button>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <header class="about-intro">
+      <h1>About me</h1>
+      <p>I’m Jia, a third-year computer science and applied math student at Stony Brook from Queens, NY.</p>
+    </header>
+
+    <section class="page-section about-row" aria-labelledby="background-title">
+      <h2 class="section-title" id="background-title">How I got here</h2>
+      <div class="about-copy">
+        <p>I grew up watching videos about physics and astronomy and started college in mechanical engineering. I loved tinkering with Arduino in my first engineering class. I’d already learned to program in AP Computer Science, where I made a small Pokémon game.</p>
+        <p>I switched to CS for the career options and flexibility, and machine learning gave me a reason to keep using the math I liked. I used to compare PC parts for the best performance for the money. I enjoy working on neural networks for a similar reason. I can change one part and see what it does to the rest of the model.</p>
+        <p>C is probably my favorite language. I like systems programming and enjoyed learning MIPS assembly in class. I reach for Python when I’m working on an ML project.</p>
+      </div>
+    </section>
+
+    <section class="page-section about-row" id="now" aria-labelledby="now-title">
+      <h2 class="section-title" id="now-title">Now</h2>
+      <div class="about-copy">
+        <p>I’m exploring <strong>mechanistic interpretability</strong> and <strong>neural network optimization</strong>. I’m curious about what individual parts of a model are doing and how architecture choices change the cost and speed of inference.</p>
+        <p>I’ve been reading about transformer components like RoPE, YaRN, and grouped-query attention. Longer term, I’d like to explore robotics and hardware acceleration.</p>
+      </div>
+    </section>
+
+    <section class="page-section about-row" id="outside-cs" aria-labelledby="outside-title">
+      <h2 class="section-title" id="outside-title">Outside of CS</h2>
+      <div class="about-copy interests">
+        <div>
+          <h3>Sports</h3>
+          <p>I follow FC Barcelona and my favorite player is Lamine Yamal. I used to play more basketball. Now I mostly watch the NBA playoffs and root for the Knicks and Steph Curry’s Warriors.</p>
+        </div>
+        <div>
+          <h3>Chess</h3>
+          <p>I mostly play bullet and usually open with the London System as White. <a href="https://www.chess.com/member/t0xicityy">Find me on Chess.com</a> or <a href="./index.html#chess-demo">try the evaluator</a>.</p>
+        </div>
+        <div>
+          <h3>Climbing and the gym</h3>
+          <p>I go bouldering a few times a year, usually around V3–V4. I also play badminton casually and spend most of my gym time training upper body.</p>
+        </div>
+        <div>
+          <h3>Games</h3>
+          <p>I’ve been playing Football Life 27, Roblox, PUBG, and Helldivers 2. I also finished Assassin’s Creed Odyssey.</p>
+        </div>
+      </div>
+    </section>
+    <a class="about-footer" href="./index.html">Back to home</a>
+  </main>
+</body>
+</html>

@@ -13,20 +13,22 @@
 .square.piece-in-motion { z-index: 2; }
 .chess-drag-ghost {
   position: fixed; z-index: 4; pointer-events: none; transform: translate(-50%, -50%);
-  font: clamp(1.55rem, 4vw, 2.5rem) / 1 'DejaVu Sans', 'Segoe UI Symbol', sans-serif;
+  font: 1rem / 1 'DejaVu Sans', 'Segoe UI Symbol', sans-serif;
 }
-.game-meta { padding: .55rem 1.2rem .8rem; }
+.game-meta { padding: .4rem .85rem .55rem; }
 .chess-help, .position-note { color: var(--muted); font-size: .8rem; }
 .game-meta .position-note { padding: .15rem 0 0; color: var(--text); font-weight: 620; }
 .game-buttons, .promotion-options { display: flex; flex-wrap: wrap; gap: .4rem; }
-.game-buttons .button { padding-inline: .65rem; }
+.game-buttons .button { padding-inline: .5rem; font-size: .83rem; }
 .chess-lab button.button-secondary { background: transparent; }
 .chess-lab button.button-secondary:hover:not(:disabled) { background: var(--background); }
 #chess-sound > span { color: var(--muted); font-size: .72rem; }
 #chess-sound[aria-pressed='true'] { border-color: var(--link); }
 .game-buttons button:disabled { opacity: .6; cursor: default; }
 .button-run[aria-disabled='true'] { cursor: wait; }
-.score-history { border-top: 1px solid var(--line); padding: .55rem 1.2rem .65rem; font-size: .84rem; }
+.lab-details { display: flex; flex-wrap: wrap; align-items: start; column-gap: 1.15rem; border-top: 1px solid var(--line); padding-inline: .85rem; }
+.score-history { min-width: 0; padding-block: .45rem; font-size: .84rem; }
+.score-history[open] { flex-basis: 100%; }
 .score-history > summary { width: fit-content; min-height: 1.5rem; color: var(--link); font-weight: 650; cursor: pointer; }
 .score-history > p { margin-top: .35rem; color: var(--muted); }
 .history-chart { display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); align-items: stretch; margin-top: .6rem; }
@@ -48,10 +50,15 @@
 .fen-dialog p { color: var(--muted); font-size: .9rem; }
 .fen-dialog textarea { width: 100%; margin-top: .7rem; padding: .5rem; color: var(--text); background: var(--background); border: 1px solid var(--control-line); border-radius: .3rem; font: .85rem/1.5 ui-monospace, monospace; }
 
-@media (width > 49rem) {
-  .hero .intro { align-self: start; padding-block-start: 2.5rem; }
-}
+.chess-benchmark .button { margin-top: .65rem; }
+#benchmark-status:empty { margin: 0; }
+.benchmark-results { display: grid; gap: .25rem; margin-top: .6rem; }
+.benchmark-results > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .8rem; border-top: 1px solid var(--line); padding-top: .25rem; }
+.benchmark-results dd { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 680; }
+.benchmark-method { margin-top: .55rem; color: var(--muted); }
+.benchmark-method summary { width: fit-content; cursor: pointer; color: var(--link); }
+.benchmark-method p { margin-top: .35rem; }
 
 @media (max-width: 62rem) {
-  .game-meta, .score-history, .fen-copy-status:not(:empty) { padding-inline: .85rem; }
+  .fen-copy-status:not(:empty) { padding-inline: .85rem; }
 }

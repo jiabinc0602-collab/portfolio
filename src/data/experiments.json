@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Fashion Categorizer",
+    "description": "A configurable, fully connected Fashion-MNIST classifier with manual forward and backward passes. I built it to practice ideas from Coursera’s neural networks material.",
+    "domain": "Image classification",
+    "collection": "From scratch",
+    "tools": ["Python", "NumPy"],
+    "repo": "https://github.com/jiabinc0602-collab/fashion_categorizer",
+    "period": "December 2025",
+    "goal": "I wanted to see what training a network looks like when I write the gradients and update the weights myself.",
+    "notes": "The implementation uses vectorized operations, He initialization, max-shifted softmax, and a small epsilon in the cross-entropy calculation.",
+    "result": "87.45% test accuracy recorded in the notebook"
+  },
+  {
+    "title": "Mini GPT with rotary embeddings",
+    "description": "A Karpathy-based character-level model trained on Shakespeare text, with rotary position embeddings and RMSNorm added in my notebook.",
+    "domain": "Language modeling",
+    "tools": ["Python", "PyTorch"],
+    "repo": "https://github.com/jiabinc0602-collab/ml_practice/blob/main/transformer.ipynb",
+    "status": "Learning exercise",
+    "period": "2026",
+    "goal": "Explore how a small decoder uses position information in attention.",
+    "notes": "The notebook includes a character tokenizer, training loop, generated text, and notes from trying different model settings."
+  },
+  {
+    "title": "Scalar autograd",
+    "description": "My version of Karpathy’s Micrograd exercise, with a scalar computation graph and a small multilayer network built on top of it.",
+    "domain": "Automatic differentiation",
+    "collection": "From scratch",
+    "tools": ["Python", "Jupyter"],
+    "repo": "https://github.com/jiabinc0602-collab/ml_practice/blob/main/Micrograd_Clone.ipynb",
+    "status": "Learning exercise",
+    "period": "2026",
+    "goal": "Trace the chain rule through a graph of individual operations.",
+    "notes": "The notebook records a short training run on four examples using the scalar gradient engine."
+  }
+]

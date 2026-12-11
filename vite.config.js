@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 
-const pages = ['index.html', 'projects/chess.html', 'projects/earnings.html', 'projects/pantryhub.html'];
+const pages = ['index.html', 'about.html'];
 
 export default defineConfig({
   base: './',
