@@ -122,7 +122,7 @@ function attemptMove(from, to, { promotion, release } = {}) {
   renderBoard();
   moveFocus(to);
   renderHistory();
-  evaluateCurrent();
+  if (autoEvaluate) evaluateCurrent();
   animateMove(squares, lastMove, release);
   const moveSound = lastMove.captured ? 'capture' : 'move';
   playMoveSound(game.isCheckmate() ? 'checkmate' : moveSound);
@@ -235,23 +235,15 @@ function loadPosition(position) {
   renderHistory();
   lastMove = undefined;
   selectedSquare = undefined;
-  for (const [i, button] of [...presets.children].entries()) {
-    button.setAttribute('aria-pressed', String(positions[i] === preset));
-  }
+  presets.value = String(positions.indexOf(position));
   renderBoard();
   if (autoEvaluate) evaluateCurrent();
 }
 
-for (const position of positions) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'preset';
-  button.textContent = position.label;
-  button.title = position.note;
-  button.setAttribute('aria-pressed', String(position === preset));
-  button.addEventListener('click', () => loadPosition(position));
-  presets.append(button);
+for (const [index, position] of positions.entries()) {
+  presets.add(new Option(position.label, String(index)));
 }
+presets.addEventListener('change', () => loadPosition(positions[Number(presets.value)]));
 
 undoButton.addEventListener('click', () => {
   const undone = game.undo();
@@ -263,7 +255,7 @@ undoButton.addEventListener('click', () => {
   selectedSquare = undefined;
   renderBoard();
   if (!lastMove) moveFocus(undone.from);
-  evaluateCurrent();
+  if (autoEvaluate) evaluateCurrent();
 });
 resetButton.addEventListener('click', () => {
   loadPosition(preset);

@@ -8,32 +8,9 @@
           "title": "Calculus III with Applications",
           "summary": "Worked with multivariable derivatives, multiple integrals, optimization, and vector field theorems.",
           "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=210"
-        },
-        {
-          "code": "MEC 101",
-          "title": "Freshman Design Innovation",
-          "summary": "Used engineering design and documentation to build and program an autonomous mechatronics device.",
-          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=213",
-          "tools": [
-            "Microcontrollers"
-          ]
-        },
-        {
-          "code": "PHY 126",
-          "title": "Classical Physics B",
-          "summary": "Studied rigid-body mechanics, fluids, waves, thermodynamics, and optics.",
-          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=236"
-        },
-        {
-          "code": "PHY 133",
-          "title": "Classical Physics Laboratory I",
-          "summary": "Used lab experiments to measure and analyze phenomena from introductory mechanics.",
-          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=237",
-          "tools": [
-            "Lab instrumentation"
-          ]
         }
-      ]
+      ],
+      "status": "Completed"
     },
     {
       "term": "Spring 2025",
@@ -53,7 +30,8 @@
             "Java"
           ]
         }
-      ]
+      ],
+      "status": "Completed"
     },
     {
       "term": "Summer 2025",
@@ -63,14 +41,9 @@
           "title": "Foundations of Computer Science",
           "summary": "Practiced discrete math and proof methods, including sets, relations, recursion, and induction.",
           "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=92"
-        },
-        {
-          "code": "PHY 132",
-          "title": "Classical Physics II",
-          "summary": "Applied calculus to electricity, magnetism, circuits, and optics.",
-          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=237"
         }
-      ]
+      ],
+      "status": "Completed"
     }
   ],
   "2025–26": [
@@ -102,7 +75,8 @@
             "Standard ML"
           ]
         }
-      ]
+      ],
+      "status": "Completed"
     },
     {
       "term": "Spring 2026",
@@ -128,20 +102,15 @@
             "C",
             "Assembly"
           ]
-        },
-        {
-          "code": "VIP 295",
-          "title": "Introductory Multidisciplinary Project",
-          "summary": "Joined a faculty-guided team and contributed to a project spanning disciplines over multiple terms.",
-          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=279"
         }
-      ]
+      ],
+      "status": "Completed"
     }
   ],
   "2026–27": [
     {
       "term": "Fall 2026",
-      "status": "In progress as of October 2026",
+      "status": "In progress",
       "courses": [
         {
           "code": "AMS 361",
@@ -167,18 +136,6 @@
           "tools": [
             "Python"
           ]
-        },
-        {
-          "code": "VIP 495",
-          "title": "Advanced Multidisciplinary Project",
-          "summary": "Continues faculty-guided collaboration at the advanced level on a long-running research or engineering project.",
-          "source": "https://www.stonybrook.edu/ugrdbulletin/courses/index.pdf#page=280"
-        },
-        {
-          "code": "VIP 496",
-          "title": "Advanced Multidisciplinary Project Practicum",
-          "summary": "Adds hands-on project work alongside VIP 495 within the same multidisciplinary team.",
-          "source": "https://www.stonybrook.edu/commcms/vertically-integrated-projects/current_vip_students/how_credits_count.php"
         }
       ]
     },

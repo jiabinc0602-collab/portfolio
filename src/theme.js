@@ -5,7 +5,7 @@ const themeColor = document.querySelector('meta[name="theme-color"]');
 function setTheme(theme) {
   root.dataset.theme = theme;
   toggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
-  themeColor.content = theme === 'dark' ? '#121316' : '#f4f3ee';
+  themeColor.content = theme === 'dark' ? '#141517' : '#f8f7f3';
 }
 
 setTheme(root.dataset.theme ?? 'dark');

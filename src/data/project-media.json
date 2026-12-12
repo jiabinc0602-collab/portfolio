@@ -1,0 +1,30 @@
+{
+  "chess": {
+    "title": "chess",
+    "poster": "chess.webp",
+    "alt": "Neural chess evaluator showing the starting board and its ONNX score",
+    "videos": [
+      "chess.webm",
+      "chess.mp4"
+    ]
+  },
+  "earnings": {
+    "title": "earnings dashboard",
+    "poster": "earnings.webp",
+    "alt": "Earnings Call Intelligence dashboard overview with its model statistics and signal spotlight",
+    "videos": [
+      "earnings.webm",
+      "earnings.mp4"
+    ]
+  },
+  "pantryhub": {
+    "poster": "pantryhub.webp",
+    "alt": "Lemontree Pantryhub homepage with its community, food bank, and government entry points",
+    "title": "Pantryhub",
+    "videos": [
+      "pantryhub.webm",
+      "pantryhub.mp4"
+    ],
+    "videoAlt": "Pantryhub homepage opening the Government dashboard and its food-access coverage metrics"
+  }
+}

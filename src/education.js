@@ -1,6 +1,7 @@
 import coursework from './data/coursework.json';
 
 const year = document.querySelector('#academic-year');
+const semester = document.querySelector('#semester');
 const content = document.querySelector('#coursework-results');
 const announcement = document.querySelector('#coursework-status');
 const years = Object.keys(coursework);
@@ -38,8 +39,9 @@ function renderCourse({ code, title, summary, tools, source }) {
   return details;
 }
 
-function renderCoursework(label) {
-  const terms = coursework[label];
+function renderCoursework() {
+  const label = year.querySelector(':checked').value;
+  const terms = coursework[label].filter(({ term }) => !semester.value || term === semester.value);
   const sections = terms.map(({ term, status, courses }) => {
     const section = document.createElement('section');
     section.className = 'course-term';
@@ -60,7 +62,7 @@ function renderCoursework(label) {
 
   content.replaceChildren(...sections);
   const count = terms.reduce((total, { courses }) => total + courses.length, 0);
-  announcement.textContent = `Showing ${count} courses for ${label}.`;
+  announcement.textContent = `Showing ${count} courses for ${semester.value || label}.`;
 }
 
 for (const label of years) {
@@ -78,6 +80,13 @@ for (const label of years) {
   year.append(option);
 }
 
+function selectYear() {
+  const terms = coursework[year.querySelector(':checked').value];
+  semester.replaceChildren(new Option('All semesters', ''), ...terms.map(({ term }) => new Option(term, term)));
+  renderCoursework();
+}
 year.hidden = false;
-year.addEventListener('change', (event) => renderCoursework(event.target.value));
-renderCoursework(year.querySelector(':checked').value);
+semester.closest('label').hidden = false;
+year.addEventListener('change', selectYear);
+semester.addEventListener('change', renderCoursework);
+selectYear();

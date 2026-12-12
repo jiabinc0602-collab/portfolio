@@ -3,6 +3,7 @@ import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import mjs from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 import { boardToTensor, positions } from './chess.js';
 import { measureInference } from './chess-benchmark.js';
+import { generate } from './gpt-inference.js';
 
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.wasmPaths = {
@@ -28,8 +29,14 @@ async function evaluatePosition(session, fen) {
 }
 
 let session;
-self.addEventListener('message', async ({ data: { benchmark, fen, modelUrl } }) => {
+self.addEventListener('message', async ({ data }) => {
+  const { benchmark, fen, gpt, modelUrl } = data;
   try {
+    if (gpt) {
+      await generate(ort, data, (message) => self.postMessage(message));
+      return;
+    }
+
     if (benchmark) {
       const timings = await measureInference({
         positions: positions.map(({ fen: position }) => position),
@@ -41,7 +48,9 @@ self.addEventListener('message', async ({ data: { benchmark, fen, modelUrl } }) 
     }
 
     session ??= await loadSession(modelUrl);
-    self.postMessage({ score: await evaluatePosition(session, fen) });
+    const start = performance.now();
+    const score = await evaluatePosition(session, fen);
+    self.postMessage({ score, elapsedMs: performance.now() - start });
   } catch {
     self.postMessage({ error: true });
   }

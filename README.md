@@ -1,6 +1,6 @@
 # Jia Bin Chen’s portfolio
 
-A static portfolio with a playable chessboard and an in-browser ONNX demo of my neural chess evaluator.
+A Vite portfolio with a playable neural chess evaluator, a project gallery, four Playground experiments, and a separate About page.
 
 ## Run locally
 
@@ -9,16 +9,31 @@ Use Node.js 22.12 or newer.
 ```sh
 npm ci
 npm run dev
+npm test
+npm run build
+npm run preview
 ```
 
-`npm test` checks chess rules and encoding, compares WebAssembly predictions with desktop reference scores, and validates GitHub calendar parsing. `npm run build` writes the static site to `dist/`. Run `npm run preview` to serve that build locally.
+The build in `dist/` uses relative asset paths. The tests cover the chess rules and browser-model reference scores, GitHub calendar parsing, the Playground calculations, and Mini GPT and Fashion-MNIST inference against the Python fixtures. See the [model and media guide](docs/portfolio-assets.md) for training/export commands, tolerances, and asset replacements.
 
-## Edit the site
+## Publish a build
 
-- Update the homepage intro, repository links, tools, and experience in `index.html`. The chessboard and browser benchmark also live on the homepage. Edit the bio, current interests, and hobbies in `about.html`.
-- Playground drafts live in `src/data/experiments.json`. The renderer in `src/playground.js` is disconnected from the site build.
-- Update coursework by year and term in `src/data/coursework.json`. Each course has a `code`, `title`, short `summary`, and Stony Brook `source` URL, with an optional `tools` list. Keep grades and identifiers in the private transcript.
-- Run `npm run update:github` to refresh the bundled activity snapshot from the public GitHub profile, then rebuild. The calendar shows the snapshot date and links to the current profile graph.
-- Replace `public/jia-bin-chen-resume.pdf` with a public copy when the résumé changes. Both résumé links use this file.
-- The V2 model in `public/models/chess-evaluator.onnx` includes the original ONNX export’s external weights. If the model changes, update the reference scores in `tests/chess.test.mjs` and keep the browser encoder aligned with the model’s training encoder.
-- Local brand icons are sourced from Devicon and Simple Icons. License files are in `public/icons/`. [Devicon](https://github.com/devicons/devicon) · [Simple Icons](https://github.com/simple-icons/simple-icons)
+For a Git-connected Vercel deployment, import the repository, use the **Vite** preset, set the build command to `npm run build`, and set the output directory to `dist`. Set the project’s production branch to the branch containing the approved site. Vercel also deploys `api/github-activity.js`, which uses the public profile without credentials.
+
+From the repository root, sign in and deploy the site and its function together:
+
+```sh
+npx vercel login
+npx vercel --prod
+```
+
+For the first CLI deployment, link the repository to your portfolio project. The settings in `vercel.json` point Vercel to the Vite build. When you own a domain, add it under the project’s **Settings → Domains**, then copy the DNS records Vercel shows into your registrar’s DNS settings. [Vercel deploy guide](https://vercel.com/docs/cli/deploy) · [Custom-domain guide](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
+
+## Update the site
+
+- Edit the homepage intro, employment and education summary, tools, and project links in `index.html`. Edit the short bio and the dated `#now` entry in `about.html`. Change both the text and the `datetime` attribute on that entry’s `<time>` element.
+- Update the public course list by year and term in `src/data/coursework.json`. The homepage supports an academic year and an individual semester or all semesters in that year.
+- On Vercel, the calendar fetches the public GitHub contribution graph on page load. Vercel caches successful responses for 15 minutes before revalidation. The site labels and displays a bundled snapshot if the feed is unavailable or when you serve a static-only preview. `npm run update:github` updates that optional fallback. Run `npx vercel dev` to test the function locally.
+- Replace `public/jia-bin-chen-resume.pdf` with the public copy when the résumé changes.
+- Keep the bundled chess ONNX export and `src/chess.js` encoder aligned with the original training repo. Update its reference fixtures in `tests/chess.test.mjs` if the model changes.
+- Tool and link icons come from [Devicon](https://github.com/devicons/devicon) and [Simple Icons](https://github.com/simple-icons/simple-icons). Their license files are in `public/icons/`.

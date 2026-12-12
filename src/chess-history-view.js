@@ -73,7 +73,7 @@ export function setupScoreHistory(history) {
       const move = document.createElement('td');
       move.textContent = label;
       const value = document.createElement('td');
-      value.textContent = score === undefined ? 'Not scored' : score.toFixed(2);
+      value.textContent = score === undefined ? 'Not scored' : score.toFixed(3);
       row.append(number, move, value);
       return row;
     }));

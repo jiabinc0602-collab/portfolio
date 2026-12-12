@@ -1,0 +1,87 @@
+#playground .section-heading { align-items: end; margin-bottom: 1.6rem; }
+#playground .section-heading > p { max-width: 26rem; color: var(--muted); font-size: .88rem; }
+.playground-station { display: grid; grid-template-columns: 14.4rem minmax(0, 1fr); min-height: 21.8rem; border: 1px solid var(--line); border-radius: .7rem; }
+.experiment-tabs { padding: .6rem; background: var(--surface); border-right: 1px solid var(--line); border-radius: .7rem 0 0 .7rem; }
+.experiment-tabs button { display: block; width: 100%; text-align: left; padding: .65rem .55rem; border: 1px solid transparent; border-radius: .4rem; background: none; color: var(--muted); font-size: .83rem; }
+.experiment-tabs button[aria-selected='true'] { border-color: var(--line); background: var(--background); color: var(--text); }
+.experiment-tabs button:hover { color: var(--text); }
+.experiment-tabs small { display: block; color: var(--muted); font-size: .74rem; }
+.experiment-panel { padding: 1.35rem 1.65rem; min-width: 0; }
+.experiment-panel h3 { margin-bottom: .45rem; font-size: 1.45rem; }
+.experiment-panel > p { max-width: 70ch; color: var(--muted); font-size: .85rem; }
+.experiment-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); align-items: center; gap: 1rem; margin-block: .85rem; }
+.experiment-controls { display: grid; gap: .65rem; font-size: .83rem; }
+.experiment-controls label { display: grid; min-width: 0; gap: .24rem; color: var(--muted); font-weight: 550; }
+.experiment-controls output { color: var(--accent); }
+.experiment-controls :is(input, select, textarea) { width: 100%; accent-color: var(--link); font-size: .875rem; font-weight: 400; }
+.experiment-panel button { min-height: 2.5rem; border: 1px solid var(--control-line); border-radius: .55rem; padding: .36rem .72rem; color: var(--text); background: var(--surface); font: inherit; }
+.experiment-panel button:hover:not(:disabled) { border-color: var(--link); }
+.experiment-panel .experiment-primary { background: var(--link); border-color: var(--link); color: var(--button-ink); font-weight: 650; }
+.experiment-panel button:disabled { background: var(--surface); border-color: var(--line); color: var(--muted); cursor: default; }
+.experiment-actions, .experiment-links { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.experiment-links { margin-top: .65rem; }
+.experiment-links button { color: var(--link); }
+.experiment-readout, .experiment-note { color: var(--muted); font-size: .79rem; }
+.rope-visual { display: block; width: min(100%, 27rem); height: 10.3rem; }
+.rope-visual .axes { fill: none; stroke: var(--control-line); }
+.rope-visual .key-vector { fill: none; stroke: var(--link); stroke-width: 2; }
+.rope-visual text { fill: var(--link); font-size: .8rem; }
+.rope-visual .query-vector { stroke: var(--accent); stroke-width: 3; }
+.rope-visual .query-dot { fill: var(--accent); }
+.diagram-frame {
+  display: grid; place-items: center; min-width: 0; padding: .55rem .65rem;
+  border: 1px solid var(--line); border-radius: .65rem; background: var(--surface);
+}
+.network-diagram { display: block; width: min(100%, 29rem); height: auto; }
+.scalar-diagram { width: min(100%, 24rem); }
+.network-diagram text { text-anchor: middle; font-family: ui-monospace, monospace; }
+.network-label { fill: var(--text); font-size: 13px; font-weight: 650; }
+.network-caption { fill: var(--muted); font-size: 11px; }
+.network-links path { fill: none; stroke: var(--control-line); stroke-width: 1.3; }
+.fashion-diagram .network-links path { opacity: .4; }
+.scalar-node circle, .fashion-nodes circle { fill: var(--background); stroke: var(--link); stroke-width: 1.3; }
+.scalar-value { fill: var(--link); font-size: 15px; font-weight: 700; }
+.fashion-sample-frame { fill: #121419; stroke: var(--control-line); }
+.fashion-sample { image-rendering: pixelated; }
+.network-diagram[data-direction] .network-links path {
+  animation: network-signal .42s linear backwards;
+  animation-delay: calc(var(--step) * 115ms);
+}
+.network-diagram[data-direction='backward'] .network-links path {
+  animation-direction: reverse;
+  animation-delay: calc(var(--reverse-step) * 115ms);
+}
+.fashion-diagram[data-direction] .fashion-nodes circle {
+  animation: network-node .34s ease-out both;
+  animation-delay: calc(var(--step) * 115ms + .26s);
+}
+@keyframes network-signal {
+  0% { stroke: var(--accent); stroke-width: 2.7; stroke-dasharray: .24 1.05; stroke-dashoffset: .24; opacity: 1; }
+  100% { stroke: var(--link); stroke-width: 2.3; stroke-dasharray: .24 1.05; stroke-dashoffset: -1; opacity: .8; }
+}
+@keyframes network-node {
+  50% { fill: var(--accent); stroke: var(--accent); }
+}
+.gpt-form { margin-top: .75rem; }
+.gpt-form textarea { resize: vertical; }
+.gpt-options { display: flex; flex-wrap: wrap; gap: .45rem .85rem; }
+.gpt-output { min-height: 3.8rem; margin: 0; padding: .6rem; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fashion-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .15rem .5rem; margin-block: .4rem; font-size: .76rem; }
+.fashion-scores div { display: flex; justify-content: space-between; gap: .3rem; border-bottom: 1px solid var(--line); }
+.fashion-note { margin-top: .4rem; }
+@media (max-width: 56rem) {
+  .playground-station { grid-template-columns: 11.8rem minmax(0, 1fr); }
+  .experiment-panel { padding: 1rem; }
+}
+@media (max-width: 43rem) {
+  .playground-station { grid-template-columns: minmax(0, 1fr); }
+  .experiment-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid var(--line); border-radius: .7rem .7rem 0 0; }
+  .experiment-layout { grid-template-columns: minmax(0, 1fr); }
+  .diagram-frame { padding-inline: .35rem; }
+  .network-label { font-size: 15px; }
+  .fashion-diagram .network-label { font-family: system-ui, sans-serif; font-size: 14px; }
+  .network-caption { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-diagram[data-direction] :is(.network-links path, .fashion-nodes circle) { animation: none; }
+}

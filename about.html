@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="About Jia Bin Chen, a Stony Brook student interested in neural networks, interpretability, and efficient inference.">
-  <meta name="theme-color" content="#121316">
+  <meta name="theme-color" content="#141517">
   <title>About | Jia Bin Chen</title>
   <link rel="icon" type="image/png" href="%BASE_URL%favicon.png">
   <script>
@@ -21,62 +21,59 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="./index.html" aria-label="Jia Bin Chen, home">jb<span>.</span>chen</a>
+      <a class="wordmark" href="./index.html" aria-label="Jia Bin Chen, home">jb<span>.</span>chen<span>_</span></a>
       <nav aria-label="Main navigation">
-        <a href="./index.html#projects">Projects</a>
         <a href="./index.html#experience">Experience</a>
+        <a href="./index.html#projects">Work</a>
+        <a href="./index.html#playground">Playground</a>
+        <a href="./index.html#education">Education</a>
         <a href="./about.html" aria-current="page">About</a>
-        <a href="./index.html#contact">Contact</a>
       </nav>
       <button class="theme-control header-actions" type="button" id="theme-toggle" hidden>Light mode</button>
     </div>
   </header>
 
-  <main class="shell" id="main">
-    <header class="about-intro">
-      <h1>About me</h1>
-      <p>I’m Jia, a third-year computer science and applied math student at Stony Brook from Queens, NY.</p>
-    </header>
+  <main class="shell about-main" id="main">
+    <a class="back-link" href="./index.html">← Back to home</a>
+    <h1>About me<span>.</span></h1>
 
-    <section class="page-section about-row" aria-labelledby="background-title">
-      <h2 class="section-title" id="background-title">How I got here</h2>
+    <section class="about-grid" aria-labelledby="background-title">
+      <figure class="photo-placeholder portrait" id="portrait">
+        <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="10" width="50" height="44" rx="4"/><circle cx="23" cy="24" r="5"/><path d="m10 49 17-18 10 10 7-8 12 16"/></svg>
+        <figcaption>Portrait coming later</figcaption>
+      </figure>
       <div class="about-copy">
-        <p>I grew up watching videos about physics and astronomy and started college in mechanical engineering. I loved tinkering with Arduino in my first engineering class. I’d already learned to program in AP Computer Science, where I made a small Pokémon game.</p>
-        <p>I switched to CS for the career options and flexibility, and machine learning gave me a reason to keep using the math I liked. I used to compare PC parts for the best performance for the money. I enjoy working on neural networks for a similar reason. I can change one part and see what it does to the rest of the model.</p>
-        <p>C is probably my favorite language. I like systems programming and enjoyed learning MIPS assembly in class. I reach for Python when I’m working on an ML project.</p>
+        <h2 id="background-title">Hey, I’m Jia.</h2>
+        <p>I switched from mechanical engineering to CS and ended up getting interested in machine learning.</p>
+        <p>I used to spend way too much time comparing PC parts for the best performance per dollar. I enjoy experimenting with neural network architectures for similar reasons.</p>
+        <p>I’m particularly interested in optimization and the systems side of ML. C is probably my favorite language to write in, although Python is a lot more convenient.</p>
       </div>
     </section>
 
-    <section class="page-section about-row" id="now" aria-labelledby="now-title">
-      <h2 class="section-title" id="now-title">Now</h2>
-      <div class="about-copy">
-        <p>I’m exploring <strong>mechanistic interpretability</strong> and <strong>neural network optimization</strong>. I’m curious about what individual parts of a model are doing and how architecture choices change the cost and speed of inference.</p>
-        <p>I’ve been reading about transformer components like RoPE, YaRN, and grouped-query attention. Longer term, I’d like to explore robotics and hardware acceleration.</p>
+    <section class="about-now" id="now" aria-labelledby="now-title">
+      <div>
+        <p class="now-date">Last updated <time datetime="2026-12">December 2026</time></p>
+        <h2 id="now-title">What I’m up to</h2>
+      </div>
+      <div>
+        <p>Working through ARENA, exploring transformer implementations, and planning a couple of ML experiments for winter break.</p>
+        <p>I’d like to get more into efficient inference and robotics next.</p>
       </div>
     </section>
 
-    <section class="page-section about-row" id="outside-cs" aria-labelledby="outside-title">
-      <h2 class="section-title" id="outside-title">Outside of CS</h2>
-      <div class="about-copy interests">
-        <div>
-          <h3>Sports</h3>
-          <p>I follow FC Barcelona and my favorite player is Lamine Yamal. I used to play more basketball. Now I mostly watch the NBA playoffs and root for the Knicks and Steph Curry’s Warriors.</p>
-        </div>
-        <div>
-          <h3>Chess</h3>
-          <p>I mostly play bullet and usually open with the London System as White. <a href="https://www.chess.com/member/t0xicityy">Find me on Chess.com</a> or <a href="./index.html#chess-demo">try the evaluator</a>.</p>
-        </div>
-        <div>
-          <h3>Climbing and the gym</h3>
-          <p>I go bouldering a few times a year, usually around V3–V4. I also play badminton casually and spend most of my gym time training upper body.</p>
-        </div>
-        <div>
-          <h3>Games</h3>
-          <p>I’ve been playing Football Life 27, Roblox, PUBG, and Helldivers 2. I also finished Assassin’s Creed Odyssey.</p>
-        </div>
+    <section class="about-outside" id="outside-cs" aria-labelledby="outside-title">
+      <div>
+        <h2 id="outside-title">Outside of CS</h2>
+        <p>I like bouldering, going to the gym, and playing chess. I also follow football and support Barça.</p>
+        <a class="pill" href="https://www.chess.com/member/t0xicityy" target="_blank" rel="noopener noreferrer">Chess.com ↗</a>
       </div>
+      <figure class="photo-placeholder casual" id="casual-photo"><figcaption>Photo coming later</figcaption></figure>
     </section>
-    <a class="about-footer" href="./index.html">Back to home</a>
+
+    <footer class="about-footer">
+      <a href="./index.html">← Portfolio</a>
+      <a href="mailto:jiabinc0602@gmail.com">Email ↗</a>
+    </footer>
   </main>
 </body>
 </html>
